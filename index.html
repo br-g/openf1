@@ -1532,6 +1532,237 @@
           text-align: center;
         }
       }
+
+      /* OpenBat announcement bar */
+      .announcement-bar {
+        --openbat-color: #31f2bf;
+        position: sticky;
+        top: 0;
+        z-index: 101;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 42px;
+        padding: 0.5rem 2.75rem;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(49, 242, 191, 0.08),
+            rgba(49, 242, 191, 0.18),
+            rgba(49, 242, 191, 0.08)
+          ),
+          var(--surface-color);
+        border-bottom: 1px solid rgba(49, 242, 191, 0.35);
+        font-size: 0.875rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      /* Keep the sticky nav stacked right below the sticky bar */
+      nav {
+        top: var(--announcement-height, 0px);
+      }
+
+      .announcement-bar a {
+        color: var(--text-color);
+      }
+
+      .announcement-bar a:hover .announcement-cta {
+        text-decoration: underline;
+      }
+
+      .announcement-wordmark {
+        font-weight: 700;
+      }
+
+      .announcement-wordmark span,
+      .announcement-cta {
+        color: var(--openbat-color);
+      }
+
+      .announcement-cta {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .announcement-bar .announcement-short {
+        display: none;
+      }
+
+      .announcement-close {
+        position: absolute;
+        top: 50%;
+        right: 0.5rem;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        border-radius: 6px;
+        color: var(--text-color);
+        font-size: 1.2rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .announcement-close:hover {
+        color: var(--text-color);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Meet OpenBat */
+      .openbat {
+        --openbat-color: #31f2bf;
+        background: var(--bg-color);
+        padding: 6rem 2rem;
+        border-bottom: 1px solid var(--border-color);
+        text-align: center;
+      }
+
+      .openbat-panel {
+        position: relative;
+        max-width: 1100px;
+        padding: 4.5rem 3rem 3.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        background:
+          radial-gradient(
+            ellipse 70% 60% at 50% 0%,
+            rgba(255, 255, 255, 0.07),
+            transparent 70%
+          ),
+          var(--surface-color);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+      }
+
+      .openbat-panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+      }
+
+      .openbat .section-header h2 {
+        font-size: 3.5rem;
+      }
+
+      .openbat .section-header {
+        margin-bottom: 3rem;
+      }
+
+      .openbat-label {
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        padding: 0.35rem 0.9rem;
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-color);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .openbat .section-header p {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      .openbat-wordmark span {
+        color: var(--openbat-color);
+        -webkit-text-fill-color: var(--openbat-color);
+      }
+
+      .openbat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        text-align: left;
+      }
+
+      .openbat .card {
+        background: var(--bg-color);
+      }
+
+      .openbat .btn-openbat {
+        background-color: rgba(49, 242, 191, 0.12);
+        border-color: rgba(49, 242, 191, 0.5);
+        color: var(--openbat-color);
+        font-weight: 500;
+      }
+
+      .openbat .btn-openbat:hover {
+        background-color: rgba(49, 242, 191, 0.2);
+        border-color: var(--openbat-color);
+      }
+
+      .openbat .cta-group {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .openbat-test-link {
+        display: inline-block;
+        margin-top: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+
+      .openbat-test-link:hover {
+        color: var(--text-color);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .announcement-bar .announcement-full {
+          display: none;
+        }
+
+        .announcement-bar {
+          padding: 0.45rem 2.25rem;
+          font-size: 0.8rem;
+        }
+
+        .announcement-bar .announcement-short {
+          display: inline;
+        }
+
+        .openbat {
+          padding: 4rem 1rem;
+        }
+
+        .openbat-panel {
+          padding: 3rem 1.25rem 2.5rem;
+        }
+
+        .openbat .section-header h2 {
+          font-size: 2.25rem;
+        }
+
+        .openbat-label {
+          padding: 0.3rem 0.7rem;
+          font-size: 0.68rem;
+          letter-spacing: 0.02em;
+        }
+
+        .openbat-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
 
     <!-- Structured Data (JSON-LD) -->
@@ -1682,6 +1913,52 @@
     </script>
   </head>
   <body>
+    <!-- OpenBat announcement bar -->
+    <div class="announcement-bar" id="announcementBar">
+      <a
+        href="https://openbat.org/?utm_source=openf1&amp;utm_medium=website"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="announcement-full"
+          >🔋 New from the creators of OpenF1:
+          <span class="announcement-wordmark">OpenBat</span>, the open source
+          API for home batteries.
+          <span class="announcement-cta">Contributors wanted →</span></span
+        >
+        <span class="announcement-short"
+          >🔋 New:
+          <span class="announcement-wordmark">Open<span>Bat</span></span
+          >, the open source API for home batteries
+          <span class="announcement-cta">→</span></span
+        >
+      </a>
+      <button
+        type="button"
+        class="announcement-close"
+        aria-label="Dismiss OpenBat announcement"
+      >
+        ×
+      </button>
+    </div>
+    <script>
+      // Hide the bar before first paint if previously dismissed; otherwise
+      // tell the sticky nav how far below the top it should stick.
+      (function () {
+        const bar = document.getElementById("announcementBar");
+        try {
+          if (localStorage.getItem("openbatBarDismissed") === "1") {
+            bar.remove();
+            return;
+          }
+        } catch (e) {}
+        document.documentElement.style.setProperty(
+          "--announcement-height",
+          bar.offsetHeight + "px",
+        );
+      })();
+    </script>
+
     <!-- Navigation - Supabase Style -->
     <nav>
       <div class="nav-left">
@@ -2455,6 +2732,80 @@
         </div>
       </section>
 
+      <!-- Meet OpenBat -->
+      <section class="openbat" id="openbat">
+        <div class="section-container openbat-panel">
+          <div class="section-header">
+            <div class="openbat-label">New from the creators of OpenF1</div>
+            <h2>
+              Meet <span class="openbat-wordmark">Open<span>Bat</span></span>
+            </h2>
+            <p>
+              The open source API for home batteries. Same philosophy as OpenF1,
+              new domain: one simple, reliable interface to monitor and control
+              home batteries across brands.
+            </p>
+          </div>
+          <div class="openbat-grid">
+            <div class="card card-compact">
+              <h3><span class="icon">🌱</span> Shape it from the start</h3>
+              <p>
+                OpenBat is in early development. Your ideas and code can define
+                it.
+              </p>
+            </div>
+            <div class="card card-compact">
+              <h3><span class="icon">🔌</span> Build connectors</h3>
+              <p>
+                Help support battery brands, design the common interface, or
+                work on the Home Assistant integration.
+              </p>
+            </div>
+            <div class="card card-compact">
+              <h3><span class="icon">🔋</span> Bring a battery</h3>
+              <p>
+                Have a home battery? Help test connectors on a real
+                installation. No coding needed.
+              </p>
+            </div>
+          </div>
+          <div class="cta-group">
+            <a
+              href="https://openbat.org/?utm_source=openf1&amp;utm_medium=website"
+              class="btn btn-primary btn-openbat"
+              target="_blank"
+              rel="noopener"
+              >Discover OpenBat</a
+            >
+            <a
+              href="https://github.com/br-g/openbat"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                width="18"
+                height="18"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                />
+              </svg>
+              Star on GitHub
+            </a>
+          </div>
+          <a
+            href="https://tally.so/r/layMaX?ref=openf1-site"
+            class="openbat-test-link"
+            target="_blank"
+            rel="noopener"
+            >Have a home battery? Help test OpenBat →</a
+          >
+        </div>
+      </section>
+
       <!-- FAQ -->
       <section class="faq" id="faq">
         <div class="section-container">
@@ -2581,6 +2932,12 @@
             target="_blank"
             >Contributing</a
           >
+          <a
+            href="https://openbat.org/?utm_source=openf1&amp;utm_medium=website"
+            target="_blank"
+            rel="noopener"
+            >OpenBat ↗</a
+          >
         </div>
         <div class="footer-column">
           <h4>Support</h4>
@@ -2681,7 +3038,54 @@
       const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
       const mobileMenu = document.getElementById("mobileMenu");
 
+      // Open the mobile menu right below the nav, wherever the nav currently
+      // sits (it is pushed down by the announcement bar until it sticks).
+      const siteNav = document.querySelector("nav");
+      function positionMobileMenu() {
+        mobileMenu.style.top =
+          Math.max(0, siteNav.getBoundingClientRect().bottom) + "px";
+      }
+      ["resize", "scroll"].forEach((evt) =>
+        window.addEventListener(
+          evt,
+          () => {
+            if (mobileMenu.classList.contains("active")) positionMobileMenu();
+          },
+          { passive: true },
+        ),
+      );
+
+      // OpenBat announcement bar dismissal
+      const announcementBar = document.getElementById("announcementBar");
+      if (announcementBar) {
+        const setBarHeight = (h) =>
+          document.documentElement.style.setProperty(
+            "--announcement-height",
+            h + "px",
+          );
+        // Keep the nav offset in sync if the bar's height changes (wrapping)
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(() => {
+            if (announcementBar.isConnected) {
+              setBarHeight(announcementBar.offsetHeight);
+              if (mobileMenu.classList.contains("active")) positionMobileMenu();
+            }
+          }).observe(announcementBar);
+        }
+        announcementBar
+          .querySelector(".announcement-close")
+          .addEventListener("click", () => {
+            announcementBar.remove();
+            setBarHeight(0);
+            try {
+              localStorage.setItem("openbatBarDismissed", "1");
+            } catch (e) {}
+            if (mobileMenu.classList.contains("active")) positionMobileMenu();
+          });
+      }
+
       mobileMenuBtn.addEventListener("click", () => {
+        positionMobileMenu();
         const isActive = mobileMenu.classList.toggle("active");
         // Prevent body scroll when menu is open
         if (isActive) {
