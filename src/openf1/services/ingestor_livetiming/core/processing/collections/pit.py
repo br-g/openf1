@@ -33,9 +33,8 @@ class PitCollection(Collection):
     name = "pit"
     source_topics = {"PitLaneTimeCollection", "PitStop", "PitStopSeries"}
     pits: dict = field(default_factory=dict)
-
-    _pitstop_last_lap = None
-    _pitstopseries_last_lap = None
+    _pitstop_last_lap: dict = field(default_factory=dict)
+    _pitstopseries_last_lap: dict = field(default_factory=dict)
 
     def process_message(self, message: Message) -> Iterator[Pit]:
         if message.topic == "PitStop":
@@ -48,9 +47,9 @@ class PitCollection(Collection):
 
             try:
                 lap_number = int(message.content["Lap"])
-                self._pitstop_last_lap = lap_number
+                self._pitstop_last_lap[driver_number] = lap_number
             except Exception:
-                lap_number = self._pitstop_last_lap
+                lap_number = self._pitstop_last_lap.get(driver_number)
             if lap_number is None:
                 return
 
@@ -107,9 +106,9 @@ class PitCollection(Collection):
 
                     try:
                         lap_number = int(pit_info["PitStop"]["Lap"])
-                        self._pitstopseries_last_lap = lap_number
+                        self._pitstopseries_last_lap[driver_number] = lap_number
                     except Exception:
-                        lap_number = self._pitstopseries_last_lap
+                        lap_number = self._pitstopseries_last_lap.get(driver_number)
                     if lap_number is None:
                         continue
 
