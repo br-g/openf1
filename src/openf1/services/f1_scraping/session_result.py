@@ -85,7 +85,7 @@ def _extract_raw_results(table: Tag) -> list[dict]:
             try:
                 if output_key == "position":
                     driver_data[output_key] = (
-                        int(cell_value) if cell_value not in {"DQ", "NC"} else None
+                        int(cell_value) if cell_value.isdecimal() else None
                     )
                 elif output_key in ["driver_number", "number_of_laps"]:
                     driver_data[output_key] = int(cell_value)
