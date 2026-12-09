@@ -9,6 +9,11 @@ integrate F1 data into your projects.
 
 For full API documentation, visit [openf1.org](https://openf1.org).
 
+> [!TIP]
+> **New from the creator of OpenF1: [OpenBat](https://github.com/br-g/openbat)**, the open source API for home batteries.    
+> It's just getting started and looking for contributors and battery owners to help test it.    
+> [Learn more](https://openbat.org) · [⭐ Star OpenBat on GitHub](https://github.com/br-g/openbat)
+
 ## Key Features
 
 - **Real-Time Data**: Stay updated with live lap times, speeds, and driver positioning.

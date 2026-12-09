@@ -8,6 +8,25 @@ We welcome all contributions that help advance this goal!
 Looking for ways to help? Check out our list of open items [here](https://github.com/br-g/openf1/discussions/127)
 to see where your contributions are needed.
 
+## Want to build something new? Try OpenBat 🔋
+
+OpenF1 is currently focused on stability and reliability, so there isn't much room for new features
+(see [this discussion](https://github.com/br-g/openf1/discussions/127)).
+
+If you'd like to shape a project from the start, check out [OpenBat](https://github.com/br-g/openbat),
+my new open-source project: one API to monitor and control home batteries across brands.
+It's in early development, so there's a lot to build:
+
+- **Connectors** for battery brands (Tesla, Huawei, SMA, Sungrow, …)
+- **The common interface** shared by all connectors
+- **A Home Assistant integration**
+- **Documentation and compatibility reports**.
+
+You don't need a battery to contribute code. If you have access to one, you can also help validate
+connectors on a real installation, no coding needed: [battery owner form](https://tally.so/r/layMaX?ref=openf1).
+
+👉 [Introduce yourself on OpenBat Discussions](https://github.com/br-g/openbat/discussions)
+
 ## How to contribute code
 
 Follow these steps to submit your code contributions effectively.
