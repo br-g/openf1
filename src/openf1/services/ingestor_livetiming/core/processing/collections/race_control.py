@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from hashlib import sha256
 from typing import Iterator
 
 import pytz
@@ -28,6 +29,11 @@ class RaceControl(Document):
 
     @property
     def unique_key(self) -> tuple:
+        message_digest = (
+            sha256(self.message.encode("utf-8")).hexdigest()
+            if self.message is not None
+            else None
+        )
         return (
             self.date,
             self.driver_number,
@@ -36,6 +42,7 @@ class RaceControl(Document):
             self.flag,
             self.scope,
             self.sector,
+            message_digest,
         )
 
 
