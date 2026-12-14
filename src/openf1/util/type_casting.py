@@ -52,7 +52,8 @@ def _cast(s: str) -> str | datetime | bool | int | float:
     if isinstance(s, int) or isinstance(s, float):
         return s
 
-    s = _try_parse_date(s)
+    if any(char.isdigit() for char in s):
+        s = _try_parse_date(s)
     return s
 
 
