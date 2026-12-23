@@ -8,6 +8,9 @@ from dateutil.tz import tzutc
 
 def _try_parse_date(s: str) -> datetime | str:
     """Attempts to convert a string to a datetime object"""
+    if not any(c.isdigit() for c in s):
+        return s
+
     try:
         dt = parse_date(s)
     except Exception:
