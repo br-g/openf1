@@ -55,6 +55,16 @@ def _get_mongo_db_async():
     return _get_mongo_client_async().get_database(_MONGO_DATABASE, codec_options=opts)
 
 
+_PRE_GROUP_FILTER_KEYS: dict[str, set[str]] = {
+    "championship_drivers": {"meeting_key", "session_key", "driver_number"},
+    "championship_teams": {"meeting_key", "session_key"},
+    "drivers": {"meeting_key", "session_key"},
+    "laps": {"meeting_key", "session_key", "lap_number", "driver_number"},
+    "pit": {"meeting_key", "session_key", "lap_number", "driver_number"},
+    "stints": {"meeting_key", "session_key", "stint_number", "driver_number"},
+}
+
+
 async def get_documents(
     collection_name: str, filters: dict[str, list[dict]]
 ) -> list[dict]:
@@ -63,16 +73,30 @@ async def get_documents(
     The latest document is returned to ensure the most up-to-date information.
     """
     collection = _get_mongo_db_async()[collection_name]
-    pipeline = [
+
+    pre_group_keys = _PRE_GROUP_FILTER_KEYS.get(collection_name)
+    if pre_group_keys is None:
+        pre_filters = filters
+        post_filters: dict[str, list[dict]] = {}
+    else:
+        pre_filters = {k: v for k, v in filters.items() if k in pre_group_keys}
+        post_filters = {k: v for k, v in filters.items() if k not in pre_group_keys}
+
+    if not pre_filters:
+        pre_filters = filters
+        post_filters = {}
+
+    pipeline: list[dict] = [
         # Apply user filters
-        {"$match": _generate_query_predicate(filters)},
+        {"$match": _generate_query_predicate(pre_filters)},
         {"$sort": {"_id": -1}},
         # Group all versions of the same document and keep only the first one
         {"$group": {"_id": "$_key", "document": {"$first": "$$ROOT"}}},
         {"$replaceRoot": {"newRoot": "$document"}},
-        # Sort
-        {"$sort": {key: 1 for key in _SORT_KEYS}},
     ]
+    if post_filters:
+        pipeline.append({"$match": _generate_query_predicate(post_filters)})
+    pipeline.append({"$sort": {key: 1 for key in _SORT_KEYS}})
 
     cursor = collection.aggregate(pipeline, maxTimeMS=_MAX_QUERY_TIME_MS)
     results = await cursor.to_list(length=None)
