@@ -82,17 +82,18 @@ async def get_documents(
         pre_filters = {k: v for k, v in filters.items() if k in pre_group_keys}
         post_filters = {k: v for k, v in filters.items() if k not in pre_group_keys}
 
-    pipeline: list[dict] = []
-    if pre_filters:
-        pipeline.append({"$match": _generate_query_predicate(pre_filters)})
-    pipeline.extend(
-        [
-            {"$sort": {"_id": -1}},
-            # Group all versions of the same document and keep only the first one
-            {"$group": {"_id": "$_key", "document": {"$first": "$$ROOT"}}},
-            {"$replaceRoot": {"newRoot": "$document"}},
-        ]
-    )
+    if not pre_filters:
+        pre_filters = filters
+        post_filters = {}
+
+    pipeline: list[dict] = [
+        # Apply user filters
+        {"$match": _generate_query_predicate(pre_filters)},
+        {"$sort": {"_id": -1}},
+        # Group all versions of the same document and keep only the first one
+        {"$group": {"_id": "$_key", "document": {"$first": "$$ROOT"}}},
+        {"$replaceRoot": {"newRoot": "$document"}},
+    ]
     if post_filters:
         pipeline.append({"$match": _generate_query_predicate(post_filters)})
     pipeline.append({"$sort": {key: 1 for key in _SORT_KEYS}})

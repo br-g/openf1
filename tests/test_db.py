@@ -75,3 +75,25 @@ def test_immutable_collection_keeps_single_pre_group_match():
 
     stage_names = [list(stage.keys())[0] for stage in captured["pipeline"]]
     assert stage_names == ["$match", "$sort", "$group", "$replaceRoot", "$sort"]
+
+
+def test_empty_pre_filters_falls_back_to_pre_group_match():
+    captured = {}
+
+    def fake_aggregate(pipeline, maxTimeMS=None):
+        captured["pipeline"] = pipeline
+        return _FakeCursor([])
+
+    fake_collection = MagicMock()
+    fake_collection.aggregate.side_effect = fake_aggregate
+    fake_db = {"drivers": fake_collection}
+
+    filters = {"driver_number": [{"$eq": 43}]}
+
+    with patch.object(db, "_get_mongo_db_async", return_value=fake_db):
+        asyncio.run(db.get_documents("drivers", filters))
+
+    pipeline = captured["pipeline"]
+    stage_names = [list(stage.keys())[0] for stage in pipeline]
+    assert stage_names == ["$match", "$sort", "$group", "$replaceRoot", "$sort"]
+    assert "driver_number" in str(pipeline[0]["$match"])
