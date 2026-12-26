@@ -84,8 +84,10 @@ def _extract_raw_results(table: Tag) -> list[dict]:
 
             try:
                 if output_key == "position":
+                    if cell_value == "DQ":
+                        driver_data["dsq"] = True
                     driver_data[output_key] = (
-                        int(cell_value) if cell_value not in {"DQ", "NC"} else None
+                        int(cell_value) if cell_value.isdecimal() else None
                     )
                 elif output_key in ["driver_number", "number_of_laps"]:
                     driver_data[output_key] = int(cell_value)
@@ -126,7 +128,7 @@ def _process_qualifying_results(results_data: list[dict]) -> list[dict]:
         doc["dnf"], doc["dns"], doc["dsq"] = (
             "DNF" in statuses,
             "DNS" in statuses,
-            "DSQ" in statuses,
+            doc.get("dsq", False) or "DSQ" in statuses,
         )
         doc["duration"] = [
             q_times[k] if isinstance(q_times[k], float) else None
