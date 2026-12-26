@@ -14,7 +14,7 @@ You can narrow down your results using time ranges.
 To get all sessions in September 2023, use:
 <a href="https://api.openf1.org/v1/sessions?date_start%3E%3D2023-09-01&amp;date_end%3C%3D2023-09-30" target="_blank">https://api.openf1.org/v1/sessions?date_start>=2023-09-01&date_end<=2023-09-30</a>
 
-The API supports a wide range of date formats (those compatible with Python's <code>dateutil.parser.parse</code> method). Examples include:    
+The API supports many date formats accepted by Python's <code>dateutil.parser.parse</code> method. Dates without a time zone are interpreted as UTC. For an explicit time zone, use UTC (or <code>Z</code>) or a numeric UTC offset, rather than an abbreviation such as <code>EST</code>: abbreviations may be interpreted differently depending on the server's time zone. When including a positive offset in a URL query, percent-encode the <code>+</code> as <code>%2B</code>. Examples include:    
 <ul>
   <li>"2021-09-10"</li>
   <li>"2021-09-10T14:30:20"</li>
@@ -26,6 +26,6 @@ The API supports a wide range of date formats (those compatible with Python's <c
   <li>"Sep 10, 2021"</li>
   <li>"2021-09-10 14:30:20 UTC"</li>
   <li>"2021-09-10 14:30:20+00:00"</li>
-  <li>"2021-09-10 14:30:20 EST"</li>
+  <li>"2021-09-10T14:30:20-05:00"</li>
   <li>...and many more.</li>
 </ul>
